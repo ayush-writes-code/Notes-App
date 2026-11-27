@@ -1,0 +1,182 @@
+:root {
+  color-scheme: light;
+  --background: #f7f5ef;
+  --paper: #fffefa;
+  --text: #292821;
+  --muted: #625e54;
+  --border: #d7d0c2;
+  --accent: #3f614c;
+  --accent-hover: #304c3b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.page-width {
+  width: min(64rem, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.page-header {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+h1 {
+  font: bold 2.25rem/1.1 Georgia, serif;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.35rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+.note-editor,
+.note-card,
+.empty-state {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #aaa292;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--text);
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #aaa292;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--background);
+}
+
+.primary-button {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.primary-button:hover {
+  background: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.note-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.75rem;
+}
+
+.note-card {
+  overflow-wrap: anywhere;
+}
+
+.note-description {
+  margin: 0.65rem 0;
+  white-space: pre-wrap;
+}
+
+.note-date {
+  margin: 0 0 0.8rem;
+  font-size: 0.875rem;
+}
+
+.note-date,
+.empty-state,
+.message {
+  color: var(--muted);
+}
+
+.empty-state,
+.message:empty {
+  margin: 0;
+}
+
+.message {
+  margin: 0.75rem 0 0;
+}
+
+@media (max-width: 44rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-top: 1.25rem;
+  }
+}

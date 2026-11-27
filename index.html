@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyNotes</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="page-width">
+      <h1>MyNotes</h1>
+    </div>
+  </header>
+
+  <main class="page-width layout">
+    <section class="note-editor" aria-labelledby="form-heading">
+      <h2 id="form-heading">Add a note</h2>
+      <form id="note-form">
+        <div class="field">
+          <label for="note-title">Title</label>
+          <input id="note-title" name="title" type="text" required>
+        </div>
+        <div class="field">
+          <label for="note-description">Description</label>
+          <textarea id="note-description" name="description" rows="5" required></textarea>
+        </div>
+        <div class="actions">
+          <button class="primary-button" id="save-button" type="submit">Add note</button>
+          <button id="cancel-button" type="button" hidden>Cancel</button>
+        </div>
+      </form>
+      <p id="form-message" class="message" role="status"></p>
+    </section>
+
+    <section class="notes-section" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Your notes</h2>
+      <div class="field">
+        <label for="note-search">Search notes</label>
+        <input id="note-search" type="search" placeholder="Search by title or description">
+      </div>
+      <p id="empty-state" class="empty-state" role="status" hidden></p>
+      <div id="note-list" class="note-list"></div>
+    </section>
+  </main>
+</body>
+</html>
